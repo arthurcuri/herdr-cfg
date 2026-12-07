@@ -1,0 +1,84 @@
+name = "my-widgets"
+description = "Personal Widgets: my open PRs, review requests without bots, and a coloured Jira list"
+protocol = 1
+command = ["python3", "./main.py"]
+
+# ── My open PRs ────────────────────────────────────────────────────────────
+[[widget]]
+type = "my-prs"
+title = "My open PRs"
+description = "Your open PRs (GitHub + Bitbucket) with CI, review and conflict state, from the Herdr app's prs-panel helper"
+refresh = "3m"
+floor = "1m"
+
+[[widget.setting]]
+name = "drafts"
+kind = "bool"
+default = true
+description = "Show draft PRs."
+why = "Set it to false to see only PRs that are ready for review."
+
+# ── Review requests ────────────────────────────────────────────────────────
+[[widget]]
+type = "reviews"
+title = "Review requests"
+description = "Open GitHub PRs that request your review, with bots such as dependabot left out (uses your gh login)"
+refresh = "3m"
+floor = "1m"
+
+[[widget.setting]]
+name = "hide_bots"
+kind = "bool"
+default = true
+description = "Leave out PRs opened by bots (dependabot, renovate, any [bot] account)."
+why = "Set it to false to see dependency bumps too."
+
+[[widget.setting]]
+name = "exclude"
+kind = "string"
+default = ""
+description = "Comma-separated author logins to leave out as well, such as \"someone,other-bot\"."
+why = "Hide a noisy author that isn't a bot account."
+
+[[widget.setting]]
+name = "drafts"
+kind = "bool"
+default = false
+description = "Show draft PRs."
+why = "Set it to true to see drafts that already ask for your review."
+
+# ── Jira ───────────────────────────────────────────────────────────────────
+[[widget]]
+type = "jira-color"
+title = "Jira"
+description = "Jira issues from a JQL search, coloured by status, priority and type, grouped by status"
+refresh = "2m"
+floor = "30s"
+
+[[widget.setting]]
+name = "site"
+kind = "string"
+default = ""
+description = "Your Jira Cloud site, such as \"acme.atlassian.net\"."
+required = true
+
+[[widget.setting]]
+name = "email"
+kind = "string"
+default = ""
+description = "The email you sign in to Jira with; empty reads it from settings.local.json next to main.py."
+why = "Keeps the email out of a config file you share."
+
+[[widget.setting]]
+name = "jql"
+kind = "string"
+default = "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC"
+description = "The JQL search whose issues the Widget lists."
+why = "Change it to watch another queue, such as your team's board."
+
+[[widget.setting]]
+name = "token"
+kind = "secret"
+description = "A Jira API token for your email."
+target = "https://id.atlassian.com/manage-profile/security/api-tokens"
+required = true

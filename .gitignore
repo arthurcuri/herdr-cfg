@@ -1,0 +1,5 @@
+# Personal values kept off GitHub
+settings.local.json
+__pycache__/
+*.bak*
+docs/tasks/

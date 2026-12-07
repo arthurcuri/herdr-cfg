@@ -1,0 +1,286 @@
+# visor config.toml: the full reference, everything commented out.
+# Uncomment a line (delete its leading #) to change an option. visor reads this
+# file but never rewrites it; new options appear in `visor config default`.
+
+# Colour theme: "terminal" derives colours from your terminal's own, keeping visor's for any too faint to read on your background, and falls back to "visor" when the terminal doesn't answer; "visor" is the built-in palette, light or dark to match your terminal's background.
+# One of: terminal, visor.
+# Why: Pick "visor" for visor's own palette whatever your terminal's colour scheme.
+#theme = "terminal"
+
+# Clock style. Defaults from your locale.
+# One of: 12h, 24h.
+# Why: Set it when your locale's default isn't how you read the time.
+#time_format = "24h"
+
+# First day of the week in the Calendar. Defaults from your locale.
+# One of: sunday, monday, tuesday, wednesday, thursday, friday, saturday.
+# Why: Set it when your locale starts the week on a different day than you do.
+#week_start = "sunday"
+
+# Capture the mouse for clicks, drags and the wheel.
+# Why: Turn it off to get the terminal's own text selection back.
+#mouse = true
+
+# Check for a new visor release every 12 hours. When one is out, visor shows a popup once and an ↑ vX.Y.Z pill in the footer; ⏎ in the popup, U, a click on the pill or the palette's "upgrade visor" starts the Upgrade, which runs brew for a Homebrew install and otherwise copies the command or opens the release page. The palette's "check for a visor upgrade" and `visor upgrade` check right away. VISOR_NO_UPGRADE_CHECK=1 turns it off too.
+# Why: Turn it off to keep visor from asking GitHub for releases; `visor upgrade` still works.
+#upgrade_check = true
+
+# Colour overrides. Everything is drawn with 13 colour tokens; set one to
+# change it everywhere, plugins included. [colors.dark] applies when the terminal
+# background is dark (or unknown), [colors.light] when it's light, on top of
+# `theme`. Values are "#rrggbb"; an invalid one is reported and ignored. The
+# values below are visor's own palette. Tokens:
+#   bg      background
+#   sel     selected row background
+#   line    borders
+#   faint   least important text, weekends, separators
+#   dim     secondary text
+#   fg      body text and titles
+#   bright  emphasis, focused titles, big digits
+#   accent  focused border, today, links
+#   warn    warnings, stale data, toasts
+#   ok      success
+#   bad     errors and failures
+#   info    informational highlights
+#   alt     a second accent
+#[colors.dark]
+#bg = "#13171d"
+#sel = "#222a36"
+#line = "#3d4757"
+#faint = "#4e5766"
+#dim = "#7e8797"
+#fg = "#d3d9e2"
+#bright = "#f5f7fa"
+#accent = "#8aa9ff"
+#warn = "#e4ae5c"
+#ok = "#86c497"
+#bad = "#ef7d7d"
+#info = "#b59dff"
+#alt = "#6cc3d8"
+
+#[colors.light]
+#bg = "#f7f8fa"
+#sel = "#e4e8ef"
+#line = "#c5ccd8"
+#faint = "#a9b1bf"
+#dim = "#6b7383"
+#fg = "#2b313b"
+#bright = "#0e1116"
+#accent = "#3f63d8"
+#warn = "#a86a12"
+#ok = "#2f8a4a"
+#bad = "#c9433f"
+#info = "#7a55d6"
+#alt = "#1f8aa3"
+
+# Plugins under development, loaded from a local directory.
+#[[plugin]]
+#path = "~/code/my-visor-plugin"
+
+# Widgets. Each [[widget]] block places one Widget; the dashboard shows the
+# blocks in this file, or the default Widgets when there are none:
+# Clock, Calendar, Meetings, Reminders, Tasks, System, Notes, Review requests,
+# Jira, Weather.
+# Every block takes:
+#   type     the Widget type (required)
+#   id       defaults to the type name; give each Widget of the same type its own
+#   title    drawn in the top border; defaults to the type's name
+#   refresh  how often it fetches, such as "5m"; defaults to the type's interval
+#   actions  your own Actions, on any Widget type:
+# Each is a command template: {{name}} is the selected Item's value for name,
+# shell-quoted; a template without one acts on the whole Widget. Every Item has
+# {{id}}, {{title}} and, when it opens a page, {{url}}; script Items have each
+# key they print, and Plugins may name more.
+#     run      The command template, run by sh (cmd on Windows). Required.
+#     label    What the Action is called in hints and the palette. Required.
+#     key      Runs it while the Widget is focused, over the Widget's own key.
+#     confirm  Ask before running it.
+#     primary  Run it on enter.
+# Why: Act on what any Widget lists, such as [{ key = "f", label = "fix bug",
+# run = "~/bin/fix-bug {{id}}", confirm = true }].
+
+# Clock Widget. The time in big digits, plus the date.
+#[[widget]]
+#type = "clock"
+#id = "clock"
+#title = "Clock"
+# Show seconds.
+# Why: Turn it off for a calmer clock that changes once a minute.
+#seconds = true
+
+# Calendar Widget. A month grid with today highlighted; n and p change the month.
+#[[widget]]
+#type = "calendar"
+#id = "calendar"
+#title = "Calendar"
+
+# Meetings Widget. Today's meetings from every calendar on this Mac, then the following days (macOS).
+# Refreshes every 1m unless `refresh` says otherwise.
+#[[widget]]
+#type = "meetings"
+#id = "meetings"
+#title = "Meetings"
+# How many days to show, today included.
+# Why: A taller Widget fills its spare rows with the following days, up to this many.
+#days = 3
+
+# Reminders Widget. Reminders due today or overdue, from every list in Reminders.app (macOS).
+# Refreshes every 1m unless `refresh` says otherwise.
+#[[widget]]
+#type = "reminders"
+#id = "reminders"
+#title = "Reminders"
+
+# Tasks Widget. A quick task list kept as a markdown checklist.
+#[[widget]]
+#type = "tasks"
+#id = "tasks"
+#title = "Tasks"
+# The markdown checklist; empty means tasks.md in the data dir.
+# Why: Point it at a synced folder, or give two Tasks Widgets their own lists.
+#file = ""
+
+# System Widget. CPU history, memory and disk use for each volume, and network rates.
+# Refreshes every 2s unless `refresh` says otherwise, 1s at the shortest.
+#[[widget]]
+#type = "cpu"
+#id = "cpu"
+#title = "System"
+
+# Notes Widget. One markdown scratch note.
+#[[widget]]
+#type = "notes"
+#id = "notes"
+#title = "Notes"
+# The markdown note; empty means notes.md in the data dir.
+# Why: Point it at a synced folder, or give two Notes Widgets their own notes.
+#file = ""
+
+# Review requests Widget. GitHub pull requests waiting for your review.
+# Refreshes every 2m unless `refresh` says otherwise, 30s at the shortest.
+#[[widget]]
+#type = "prs"
+#id = "prs"
+#title = "Review requests"
+# Show draft PRs.
+# Why: Set it to false to see only PRs that are ready for review.
+#drafts = true
+# Show PRs that ask a team of yours, not you by name.
+# Why: Set it to false to see only PRs that ask you by name.
+#teams = true
+
+# Jira Widget. Jira issues from a JQL search, by default your unresolved assigned ones.
+# Refreshes every 2m unless `refresh` says otherwise, 30s at the shortest.
+#[[widget]]
+#type = "jira"
+#id = "jira"
+#title = "Jira"
+# Your Jira site, such as "acme.atlassian.net".
+# Why: visor needs it to know which Jira to sign in to.
+#site = ""
+# The email you sign in to Jira with; leave it empty for a Data Center personal access token.
+# Why: With an API token it signs visor in as you.
+#email = ""
+# The JQL search whose issues the Widget lists.
+# Why: Change it to watch another queue, such as your team's board.
+#jql = "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC"
+
+# Script Widget. A command run on an interval. It prints a JSON array of objects (one Item each, one column per key, which `actions` templates can name) or plain text lines; {"lines": [...]} gives styled lines.
+# Refreshes every 1m unless `refresh` says otherwise, 1s at the shortest.
+#[[widget]]
+#type = "script"
+#id = "script"
+#title = "Script"
+# The command, run by sh (cmd on Windows).
+# Why: Show anything a one-liner can print, such as `brew outdated --json=v2 | jq '[.formulae[] | {name, current: .current_version}]'`.
+#command = ""
+# How often the command runs; `refresh` does the same and wins.
+# Why: Slow or rate-limited commands want a longer one.
+#interval = "1m"
+
+# Weather Widget. Current conditions, high/low, wind, humidity and hourly temperatures, from Open-Meteo
+# Refreshes every 15m unless `refresh` says otherwise, 5m at the shortest.
+#[[widget]]
+#type = "weather"
+#id = "weather"
+#title = "Weather"
+# metric (°C, km/h) or imperial (°F, mph)
+# One of: metric, imperial.
+# Why: 
+#units = "metric"
+# The place to show, such as "Petah Tikva" or "Paris, Texas"; empty finds you by IP address
+# Why: An IP address can place you in the wrong city, especially behind a VPN
+#city = ""
+# Latitude, such as "32.08"; with lon it wins over city, which then only names the place
+# Why: 
+#lat = ""
+# Longitude, such as "34.88"
+# Why: 
+#lon = ""
+
+# [[widget]]
+# type = "clock"
+# id = "clock"
+
+# [[widget]]
+# type = "calendar"
+# id = "calendar"
+
+# [[widget]]
+# type = "meetings"
+# id = "meetings"
+
+# [[widget]]
+# type = "reminders"
+# id = "reminders"
+
+# [[widget]]
+# type = "tasks"
+# id = "tasks"
+
+# [[widget]]
+# type = "cpu"
+# id = "cpu"
+
+# [[widget]]
+# type = "notes"
+# id = "notes"
+
+# Built-in Review requests, replaced by my-widgets' `reviews` (leaves out dependabot & other bots).
+# [[widget]]
+# type = "prs"
+# id = "prs"
+
+# Local plugin with my-prs, reviews and jira-color: ~/.config/visor/local-plugins/my-widgets
+[[plugin]]
+path = "~/.config/visor/local-plugins/my-widgets"
+
+[[widget]]
+type = "reviews"
+id = "prs"
+title = "Review requests"
+
+# My open PRs (GitHub + Bitbucket), from the Herdr app's prs-panel helper.
+
+[[widget]]
+type = "my-prs"
+id = "my-prs"
+
+# [[widget]]
+# type = "jira"
+# id = "jira"
+
+# [[widget]]
+# type = "weather"
+# id = "weather"
+
+# Built-in Jira replaced by my-widgets' coloured `jira-color` (same site, email and JQL default).
+[[widget]]
+type = "jira-color"
+id = "jira"
+site = "hotmart.atlassian.net"
+# email: kept out of git, in local-plugins/my-widgets/settings.local.json
+
+# [[widget]]
+# type = "cpu"
+# id = "cpu"
